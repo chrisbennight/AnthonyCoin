@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AnthonyCoin — The First Truly Sovereign Numerical Asset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06060a;
+    --bg2:#0b0b14;
+    --ink:#e9e9f2;
+    --dim:#8a8aa0;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --acid:#c2ff3d;     /* VC neon */
+    --plum:#7c5cff;     /* trust */
+    --hot:#ff5cf0;      /* memecoin */
+    --gold:#f5c244;     /* yield */
+    --teal:#39e0c4;     /* mint */
+    --red:#ff5a5a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-feature-settings:"tnum","ss01";letter-spacing:-.01em}
+  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  .num{font-variant-numeric:tabular-nums}
+  .container{max-width:1320px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .acid{color:var(--acid)}
+  .plum{color:var(--plum)}
+  .hot{color:var(--hot)}
+  .gold{color:var(--gold)}
+  .teal{color:var(--teal)}
+  .dim{color:var(--dim)}
+  .hairline{border-top:1px solid var(--line)}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.02)}
+  .dot{width:6px;height:6px;border-radius:999px;background:var(--acid);box-shadow:0 0 12px var(--acid)}
+  .dot.live{animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ───── Top alert ticker ───── */
+  .ticker{position:relative;z-index:30;background:var(--acid);color:#0a0a0f;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 0;overflow:hidden;border-bottom:1px solid #000}
+  .ticker .track{display:inline-flex;gap:48px;white-space:nowrap;animation:scroll 60s linear infinite;padding-left:100%}
+  .ticker span{display:inline-flex;gap:48px}
+  .ticker b{font-weight:700}
+  .ticker em{font-style:normal;color:#0a0a0f;opacity:.55}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+  /* ───── Nav ───── */
+  nav.bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:rgba(6,6,10,.7);border-bottom:1px solid var(--line)}
+  nav.bar .row{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+  .brand .glyph{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 220deg,var(--acid),var(--plum),var(--hot),var(--gold),var(--acid));position:relative}
+  .brand .glyph::after{content:"A";position:absolute;inset:0;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-style:italic;color:#000;font-size:18px;font-weight:600;mix-blend-mode:screen;filter:invert(1)}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--dim)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.03);cursor:pointer;transition:transform .15s, background .15s, border-color .15s}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.3)}
+  .btn.primary{background:var(--acid);color:#0a0a0f;border-color:var(--acid);font-weight:600}
+  .btn.primary:hover{background:#d6ff70;border-color:#d6ff70}
+  .btn.ghost{background:transparent}
+
+  /* ───── Hero ───── */
+  .hero{position:relative;padding:80px 0 120px;overflow:hidden}
+  .hero .bg{position:absolute;inset:-20% -10% -10%;z-index:0;background:
+    radial-gradient(60% 50% at 75% 30%, rgba(124,92,255,.28), transparent 60%),
+    radial-gradient(50% 50% at 20% 70%, rgba(194,255,61,.18), transparent 60%),
+    radial-gradient(40% 40% at 55% 90%, rgba(255,92,240,.18), transparent 60%);
+    filter:blur(40px)}
+  .hero .grid-bg{position:absolute;inset:0;z-index:0;background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .hero .container{position:relative;z-index:2}
+  .hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(56px,9vw,144px);line-height:.92;letter-spacing:-.04em;font-weight:500;margin:24px 0 0}
+  .hero h1 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  .hero h1 .strike{position:relative;display:inline-block}
+  .hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:6px;background:var(--acid);transform:rotate(-2deg)}
+  .hero .sub{margin-top:32px;max-width:680px;font-size:20px;line-height:1.5;color:#c8c8d6}
+  .hero .sub b{color:var(--ink);font-weight:500}
+  .hero .ctas{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .hero .meta{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+  .hero .meta b{color:var(--ink);font-weight:500}
+
+  /* Live token panel */
+  .token-panel{margin-top:64px;border:1px solid var(--line2);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:28px;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+  .token-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%, rgba(194,255,61,.15), transparent 60%);pointer-events:none}
+  .token-panel .head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;position:relative}
+  .token-panel .head .left{display:flex;align-items:center;gap:14px}
+  .token-panel .number{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(48px,9vw,128px);line-height:1;letter-spacing:-.04em;margin:32px 0 8px;background:linear-gradient(180deg,#fff 0%, #d6ff70 60%, #c2ff3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+  .token-panel .label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--dim);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .token-panel .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+  .token-panel .stat{border-top:1px solid var(--line);padding-top:14px}
+  .token-panel .stat .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+  .token-panel .stat .v{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:600;margin-top:6px}
+  .delta{display:inline-flex;align-items:baseline;gap:6px;padding:4px 8px;border-radius:6px;background:rgba(194,255,61,.12);color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600}
+
+  /* Sparkline */
+  .spark{margin-top:24px;height:80px;width:100%;display:block}
+
+  /* ───── Section primitives ───── */
+  section{padding:120px 0;position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.03em;margin:12px 0 0;font-weight:500;max-width:14ch}
+  .sec-head h2 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  .sec-head .right{max-width:480px;color:var(--dim);font-size:15px;line-height:1.55}
+
+  /* ───── Logo strip ───── */
+  .logos{padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#08080d}
+  .logos .row{display:flex;align-items:center;gap:48px;justify-content:space-between;flex-wrap:wrap}
+  .logos .lbl{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .logos .marks{display:flex;gap:48px;align-items:center;flex:1;justify-content:space-around;flex-wrap:wrap}
+  .logos .mark{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:#9a9ab0;letter-spacing:-.01em;white-space:nowrap}
+  .logos .mark.sans{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.02em}
+  .logos .mark.mono{font-family:"JetBrains Mono",monospace;font-style:normal;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+
+  /* ───── Manifesto ───── */
+  .manifesto{font-size:clamp(32px,4.4vw,64px);line-height:1.1;letter-spacing:-.025em;font-weight:400;max-width:18ch}
+  .manifesto .it{font-family:"Instrument Serif",serif;font-style:italic}
+  .manifesto .acid{color:var(--acid)}
+
+  /* ───── Tokenomics ───── */
+  .tokenomics{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+  .donut{aspect-ratio:1;max-width:520px;width:100%;position:relative;margin:0 auto}
+  .donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .donut .center .big{font-family:"JetBrains Mono",monospace;font-size:48px;font-weight:700;letter-spacing:-.03em}
+  .donut .center .lbl{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+  .legend{display:flex;flex-direction:column;gap:0}
+  .legend .row{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+  .legend .row:last-child{border-bottom:1px solid var(--line)}
+  .legend .sw{width:14px;height:14px;border-radius:4px}
+  .legend .name{font-size:15px}
+  .legend .name small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  .legend .pct{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:600}
+
+  /* ───── NFT Gallery ───── */
+  .nft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .nft{aspect-ratio:1;border-radius:18px;border:1px solid var(--line2);position:relative;overflow:hidden;background:#101019;cursor:pointer;transition:transform .25s}
+  .nft:hover{transform:translateY(-4px)}
+  .nft .cap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
+  .nft .price{padding:4px 8px;background:rgba(0,0,0,.55);border-radius:6px;backdrop-filter:blur(6px)}
+  .nft .rank{padding:4px 8px;background:rgba(0,0,0,.55);border-radius:6px;backdrop-filter:blur(6px)}
+  .nft .ape{position:absolute;inset:0}
+
+  /* ───── Roadmap ───── */
+  .roadmap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .roadmap::before{content:"";position:absolute;left:0;right:0;top:32px;height:1px;background:var(--line)}
+  .phase{position:relative;padding:0 24px 0 0}
+  .phase .num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .phase .ring{width:64px;height:64px;border-radius:999px;border:1px solid var(--line2);background:#0b0b14;display:grid;place-items:center;margin:8px 0 24px;font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;position:relative;z-index:2}
+  .phase.done .ring{background:var(--acid);color:#000;border-color:var(--acid)}
+  .phase.live .ring{border-color:var(--acid);color:var(--acid);box-shadow:0 0 0 4px rgba(194,255,61,.15)}
+  .phase h4{font-size:18px;margin:0 0 6px;font-weight:500}
+  .phase p{color:var(--dim);font-size:13px;line-height:1.5;margin:0;max-width:24ch}
+  .phase ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--dim);font-family:"JetBrains Mono",monospace}
+  .phase li::before{content:"›  ";color:var(--acid)}
+
+  /* ───── Whitepaper / Quote ───── */
+  .pull{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .quote{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-.01em}
+  .quote::before{content:"\201C";font-size:1.4em;line-height:0;vertical-align:-.2em;color:var(--acid);margin-right:.05em}
+  .author{margin-top:32px;display:flex;align-items:center;gap:16px}
+  .author .av{width:48px;height:48px;border-radius:999px;background:linear-gradient(135deg,var(--plum),var(--hot));position:relative;flex-shrink:0;border:1px solid var(--line2)}
+  .author .av::after{content:"";position:absolute;inset:6px;border-radius:999px;background:radial-gradient(circle at 30% 30%, #fff 0 4px, transparent 5px), linear-gradient(135deg,var(--plum),var(--hot))}
+  .author .who{line-height:1.3}
+  .author .who b{font-weight:500}
+  .author .who small{color:var(--dim);display:block;font-size:13px}
+
+  /* ───── Tech / arch ───── */
+  .arch{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .arch .card{border:1px solid var(--line2);border-radius:18px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.005));position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+  .arch .card .ic{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);letter-spacing:.16em;text-transform:uppercase}
+  .arch .card h4{font-size:24px;margin:14px 0 8px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+  .arch .card p{color:var(--dim);font-size:14px;line-height:1.55;margin:0}
+  .arch .card .tag{position:absolute;top:20px;right:20px;font-family:"JetBrains Mono",monospace;font-size:10px;padding:4px 8px;border-radius:6px;background:rgba(194,255,61,.1);color:var(--acid);letter-spacing:.1em;text-transform:uppercase}
+  .arch .card .gfx{height:90px;margin-top:20px;border-radius:10px;border:1px solid var(--line);background:#08080e;position:relative;overflow:hidden}
+
+  /* ───── Stake ───── */
+  .stake{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .stake .panel{border:1px solid var(--line2);border-radius:20px;padding:32px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+  .apy{font-family:"JetBrains Mono",monospace;font-size:88px;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .input-row{display:flex;gap:8px;margin-top:24px;border:1px solid var(--line2);border-radius:14px;padding:14px;align-items:center;background:#08080e}
+  .input-row input{flex:1;background:transparent;border:0;color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:600;outline:none}
+  .input-row .max{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acid);padding:6px 10px;border:1px solid rgba(194,255,61,.3);border-radius:8px;cursor:pointer}
+  .input-row .sym{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--dim);font-weight:600}
+  .stake .kvs{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:24px}
+  .stake .kv .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .stake .kv .v{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:600;margin-top:4px}
+
+  .pools{display:flex;flex-direction:column;gap:8px}
+  .pool{display:grid;grid-template-columns:auto 1fr auto auto;gap:18px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;background:#08080e}
+  .pool .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;color:#000}
+  .pool .name{font-size:15px;font-weight:500}
+  .pool .name small{display:block;color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace;margin-top:2px}
+  .pool .apy-s{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--acid)}
+  .pool .tvl{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim)}
+
+  /* ───── Team ───── */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .person{}
+  .person .pfp{aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line2);position:relative;margin-bottom:14px;background:#101018}
+  .person h4{font-size:17px;margin:6px 0 2px;font-weight:500}
+  .person .role{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .person .prev{font-size:13px;color:#a0a0b8;margin-top:8px;line-height:1.45}
+  .person .prev b{color:var(--ink);font-weight:500}
+
+  /* ───── DAO ───── */
+  .dao{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .props{display:flex;flex-direction:column;gap:10px}
+  .prop{padding:22px;border:1px solid var(--line2);border-radius:14px;background:#08080e}
+  .prop .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .prop .id{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);letter-spacing:.12em}
+  .prop .status{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 8px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .prop .status.active{background:rgba(194,255,61,.1);color:var(--acid)}
+  .prop .status.passed{background:rgba(124,92,255,.15);color:var(--plum)}
+  .prop .status.failed{background:rgba(255,90,90,.12);color:var(--red)}
+  .prop h4{font-size:16px;margin:0 0 8px;font-weight:500;line-height:1.3}
+  .prop .meta-row{display:flex;gap:16px;color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace;margin-bottom:12px}
+  .bar{height:6px;background:#15151c;border-radius:999px;overflow:hidden;display:flex}
+  .bar .yes{background:var(--acid)}
+  .bar .no{background:var(--red)}
+  .vote-stats{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;margin-top:6px;color:var(--dim)}
+  .vote-stats .y{color:var(--acid)}
+  .vote-stats .n{color:var(--red)}
+
+  .dao-side{display:flex;flex-direction:column;gap:14px}
+  .dao-side .card{border:1px solid var(--line2);border-radius:14px;padding:22px;background:#08080e}
+  .dao-side .card h5{margin:0 0 12px;font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+  .dao-side .big{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;letter-spacing:-.02em}
+  .dao-side .row-d{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:13px;font-family:"JetBrains Mono",monospace}
+  .dao-side .row-d:first-of-type{border-top:0;padding-top:0}
+
+  /* ───── Press ───── */
+  .press{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .press .item{padding:36px 28px;border-left:1px solid var(--line)}
+  .press .item:first-child{border-left:0}
+  .press .src{font-family:"Instrument Serif",serif;font-style:italic;font-size:18px;color:var(--dim);margin-bottom:14px}
+  .press .src.sans{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:600}
+  .press .quote-s{font-size:18px;line-height:1.4;letter-spacing:-.01em}
+
+  /* ───── FAQ ───── */
+  details{border-top:1px solid var(--line);padding:24px 0;cursor:pointer}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  details summary{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:500;letter-spacing:-.01em;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--dim);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--dim);font-size:15px;line-height:1.6;max-width:60ch;margin:14px 0 0}
+
+  /* ───── Footer CTA ───── */
+  .cta-final{padding:140px 0;text-align:center;position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 50%, rgba(194,255,61,.18), transparent 60%)}
+  .cta-final h2{position:relative;font-size:clamp(56px,10vw,160px);line-height:.9;letter-spacing:-.04em;margin:0;font-weight:500}
+  .cta-final h2 .it{font-family:"Instrument Serif",serif;font-style:italic}
+  .cta-final .ctas{position:relative;display:flex;gap:12px;justify-content:center;margin-top:40px}
+
+  footer{padding:48px 0 64px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+  footer .row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  footer h6{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 14px;font-weight:500}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:11px;font-family:"JetBrains Mono",monospace;letter-spacing:.04em;color:#5a5a72}
+  footer .legal p{max-width:60ch;margin:0;line-height:1.5}
+
+  /* Mobile */
+  @media (max-width: 880px){
+    .container{padding:0 20px}
+    .nav-links{display:none}
+    section{padding:80px 0}
+    .token-panel .stats{grid-template-columns:repeat(2,1fr)}
+    .tokenomics,.pull,.dao,.stake{grid-template-columns:1fr;gap:32px}
+    .nft-grid,.team{grid-template-columns:repeat(2,1fr)}
+    .roadmap{grid-template-columns:1fr;gap:32px}
+    .roadmap::before{display:none}
+    .arch{grid-template-columns:1fr}
+    .press{grid-template-columns:1fr}
+    .press .item{border-left:0;border-top:1px solid var(--line)}
+    .press .item:first-child{border-top:0}
+    footer .row{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═════════ TICKER ═════════ -->
+<div class="ticker">
+  <div class="track" id="ticker-track"></div>
+</div>
+
+<!-- ═════════ NAV ═════════ -->
+<nav class="bar">
+  <div class="container row">
+    <div class="brand">
+      <div class="glyph"></div>
+      <div>AnthonyCoin <span class="dim mono" style="font-size:11px;margin-left:6px">v4.20</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#protocol">Protocol</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#nft">BAYC.A</a>
+      <a href="#stake">Stake</a>
+      <a href="#dao">DAO</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#wp">Whitepaper</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn ghost">Docs</button>
+      <button class="btn primary">Connect Wallet ⟶</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero">
+  <div class="bg"></div>
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <span class="pill"><span class="dot live"></span> Mainnet · Block <span class="num mono" id="block-h">14,832,118</span></span>
+      <span class="pill"><span style="color:var(--acid)">●</span> Series E&nbsp;·&nbsp;$847M</span>
+      <span class="pill">Audited by <span class="serif">CertiK&nbsp;∞&nbsp;Quantstamp</span></span>
+    </div>
+
+    <h1>
+      The first <span class="it">truly</span><br/>
+      <span class="strike">deflationary</span> <span class="acid">monotonic</span><br/>
+      numerical <span class="it">primitive.</span>
+    </h1>
+
+    <p class="sub">
+      AnthonyCoin (<b>$ANTH</b>) is a sovereign, post-quantum, non-fungible 64-bit integer
+      that increments by a uniform random number between <b>0</b> and <b>1000</b> every second,
+      forever, with no human intervention. <b>It is the only honest asset.</b>
+    </p>
+
+    <div class="ctas">
+      <button class="btn primary">Mint Genesis Block ⟶</button>
+      <button class="btn">Read Whitepaper</button>
+      <button class="btn ghost">View on Etherscan ↗</button>
+    </div>
+    <div class="meta">
+      <div>Backed by <b>Sequoia Capital</b>, <b>a16z crypto</b>, <b>Paradigm</b>, <b>Tiger Global</b>, <b>Founders Fund</b></div>
+    </div>
+
+    <!-- LIVE TOKEN PANEL -->
+    <div class="token-panel">
+      <div class="head">
+        <div class="left">
+          <span class="pill"><span class="dot live"></span> Live Oracle Feed</span>
+          <span class="dim mono" style="font-size:12px">last update <span id="last-update">0.0s</span> ago</span>
+        </div>
+        <div class="dim mono" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Token::uint64 · supply.invariant</div>
+      </div>
+      <div class="number num" id="token-counter">0</div>
+      <div class="label">
+        <div>Total Supply (immutable, append-only)</div>
+        <div><span class="delta" id="delta-pill">+0 / sec</span></div>
+      </div>
+      <svg class="spark" id="spark" viewBox="0 0 800 80" preserveAspectRatio="none">
+        <path d="" id="spark-path" stroke="url(#sg)" stroke-width="2" fill="none"/>
+        <path d="" id="spark-fill" fill="url(#sf)" opacity=".25"/>
+        <defs>
+          <linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#c2ff3d"/></linearGradient>
+          <linearGradient id="sf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c2ff3d" stop-opacity=".7"/><stop offset="1" stop-color="#c2ff3d" stop-opacity="0"/></linearGradient>
+        </defs>
+      </svg>
+      <div class="stats">
+        <div class="stat"><div class="k">Price (USD)</div><div class="v">$<span id="px">14,219.07</span></div></div>
+        <div class="stat"><div class="k">Market Cap</div><div class="v">$<span id="mc">∞</span></div></div>
+        <div class="stat"><div class="k">24h Volume</div><div class="v">$<span id="vol">2.4B</span></div></div>
+        <div class="stat"><div class="k">Holders</div><div class="v num" id="holders">831,402</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LOGO STRIP ═════════ -->
+<div class="logos">
+  <div class="container row">
+    <div class="lbl">Backed by the most consensus-aligned capital allocators of our generation</div>
+    <div class="marks">
+      <div class="mark">Sequoia</div>
+      <div class="mark sans">a16z crypto</div>
+      <div class="mark">Paradigm</div>
+      <div class="mark sans">Founders Fund</div>
+      <div class="mark mono">Tiger Global</div>
+      <div class="mark">Coinbase Ventures</div>
+      <div class="mark sans">Multicoin</div>
+      <div class="mark mono">Pantera</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ MANIFESTO ═════════ -->
+<section>
+  <div class="container">
+    <div class="eyebrow">001 · Thesis</div>
+    <h2 class="manifesto" style="margin-top:16px">
+      Every other asset asks you to <span class="it">trust</span>. AnthonyCoin only asks you to <span class="acid">accept</span>.
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:80px">
+      <div>
+        <div class="eyebrow">∎ Honesty</div>
+        <p style="font-size:16px;line-height:1.55;color:#c0c0d0;margin-top:14px">
+          The token does <i>nothing</i>. It cannot be sold, transferred, or held. There is no contract.
+          There is only the integer. We have removed every surface area where a founder could lie.
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow">∎ Inevitability</div>
+        <p style="font-size:16px;line-height:1.55;color:#c0c0d0;margin-top:14px">
+          Supply increases monotonically by U(0,1000) per second. The expected value is 500. The variance
+          is the moat. <b>Volatility&nbsp;is&nbsp;the&nbsp;product.</b>
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow">∎ Transcendence</div>
+        <p style="font-size:16px;line-height:1.55;color:#c0c0d0;margin-top:14px">
+          AnthonyCoin will overflow uint64 in approximately <span class="mono acid">1.17&nbsp;billion years</span>.
+          By that point, we will have migrated to uint128. We are building for the long arc.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ARCHITECTURE ═════════ -->
+<section id="protocol" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">002 · Protocol</div>
+        <h2>A <span class="it">post-consensus</span> stack, engineered for <span class="acid">absolute</span> trustlessness.</h2>
+      </div>
+      <div class="right">
+        AnthonyCoin runs on a hand-rolled L0 (the <b>Anthony Layer</b>) settled into a private Substrate
+        rollup, bridged to Ethereum, Solana, Bitcoin (via Stacks), and a TI-83 in Anthony's apartment
+        for finality.
+      </div>
+    </div>
+    <div class="arch">
+      <div class="card">
+        <div class="ic">↳ Settlement</div>
+        <span class="tag">L0</span>
+        <div>
+          <h4>The Anthony Layer</h4>
+          <p>A single goroutine on a Hetzner box that calls <code class="mono" style="background:#101018;padding:2px 6px;border-radius:4px;font-size:12px">rand.Int63n(1001)</code> every 1.000s. Byzantine fault tolerant by construction (n=1).</p>
+        </div>
+        <div class="gfx" id="gfx-1"></div>
+      </div>
+      <div class="card">
+        <div class="ic">↳ Cryptography</div>
+        <span class="tag">PQ-Ready</span>
+        <div>
+          <h4>Lattice-Based Entropy</h4>
+          <p>Each increment is signed with a CRYSTALS-Dilithium key pair Anthony generated during a 12-hour silent retreat in Marin. Quantum-resistant. Existentially resistant.</p>
+        </div>
+        <div class="gfx" id="gfx-2"></div>
+      </div>
+      <div class="card">
+        <div class="ic">↳ Data Availability</div>
+        <span class="tag">DA</span>
+        <div>
+          <h4>Zero-Knowledge SQLite</h4>
+          <p>State commits are written to a 4MB SQLite file on a 2017 MacBook Air. We have proven this is equivalent to Celestia under reasonable cryptographic assumptions.</p>
+        </div>
+        <div class="gfx" id="gfx-3"></div>
+      </div>
+      <div class="card">
+        <div class="ic">↳ Execution</div>
+        <span class="tag">EVM++</span>
+        <div>
+          <h4>AnthonyVM</h4>
+          <p>Turing-incomplete by choice. Supports a single opcode: <code class="mono" style="background:#101018;padding:2px 6px;border-radius:4px;font-size:12px">ADD&nbsp;rand</code>. Gas is denominated in Anthony's patience.</p>
+        </div>
+        <div class="gfx" id="gfx-4"></div>
+      </div>
+      <div class="card">
+        <div class="ic">↳ Oracle</div>
+        <span class="tag">Chainlink</span>
+        <div>
+          <h4>The Honest Clock</h4>
+          <p>A federation of <span class="mono">31</span> NTP servers, one Apple Watch, and the position of Jupiter, signed and submitted hourly. Median-aggregated for liveness.</p>
+        </div>
+        <div class="gfx" id="gfx-5"></div>
+      </div>
+      <div class="card">
+        <div class="ic">↳ Governance</div>
+        <span class="tag">DAO</span>
+        <div>
+          <h4>RandomGov™</h4>
+          <p>Proposals pass if a uniform random number in [0,1000] exceeds 500. We have removed the social layer. The vote is now <i>also</i> the integer.</p>
+        </div>
+        <div class="gfx" id="gfx-6"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TOKENOMICS ═════════ -->
+<section id="tokenomics" class="hairline">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">003 · Tokenomics</div>
+        <h2>Allocation that <span class="it">aligns</span> incentives across <span class="acid">all stakeholders</span>.</h2>
+      </div>
+      <div class="right">
+        Total supply is unbounded above and bounded below at the value of the integer at <span class="mono">t₀</span>.
+        Allocations below describe claims on theoretical future increments; in practice, no one has access to anything.
+      </div>
+    </div>
+
+    <div class="tokenomics">
+      <div class="donut">
+        <svg viewBox="0 0 100 100" id="donut-svg"></svg>
+        <div class="center">
+          <div>
+            <div class="big num">1.84e19</div>
+            <div class="lbl">max theoretical supply</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="row"><div class="sw" style="background:var(--acid)"></div><div class="name">Core Contributors <small>4-yr cliff, 1-yr vest, retroactive</small></div><div class="pct">28%</div></div>
+        <div class="row"><div class="sw" style="background:var(--plum)"></div><div class="name">Series A–E Investors <small>Pro-rata super-pro-rata MFN</small></div><div class="pct">22%</div></div>
+        <div class="row"><div class="sw" style="background:var(--hot)"></div><div class="name">Ecosystem & Grants <small>Allocated by founder vibes</small></div><div class="pct">15%</div></div>
+        <div class="row"><div class="sw" style="background:var(--gold)"></div><div class="name">Foundation Treasury <small>Multi-sig: Anthony, Anthony's mom</small></div><div class="pct">12%</div></div>
+        <div class="row"><div class="sw" style="background:var(--teal)"></div><div class="name">Community Airdrop <small>Snapshot at a date TBD</small></div><div class="pct">9%</div></div>
+        <div class="row"><div class="sw" style="background:#ff8a3d"></div><div class="name">Liquidity Mining <small>Emissions: stochastic</small></div><div class="pct">8%</div></div>
+        <div class="row"><div class="sw" style="background:#5cb8ff"></div><div class="name">Anthony's Personal Bag <small>"For optionality"</small></div><div class="pct">6%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ NFT GALLERY ═════════ -->
+<section id="nft">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">004 · BAYC.A — Bored Anthony Yacht Club</div>
+        <h2>10,000 <span class="it">algorithmically-curated</span> Anthonys. <span class="acid">No two are the same number.</span></h2>
+      </div>
+      <div class="right">
+        Each Bored Anthony is a generative PFP whose only trait is a uint16 minted at the same instant
+        as a snapshot of the master integer. Ownership confers <i>nothing</i>, but in a meaningful way.
+        Floor: <b class="mono">42.0 ETH</b>.
+      </div>
+    </div>
+
+    <div class="nft-grid" id="nft-grid"></div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:32px;flex-wrap:wrap;gap:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim)">
+      <div>Floor <span class="acid">42.0 ETH</span> &nbsp;·&nbsp; Listed <span style="color:#fff">312</span> &nbsp;·&nbsp; Owners <span style="color:#fff">7,184</span> &nbsp;·&nbsp; Volume <span style="color:#fff">119,402 ETH</span></div>
+      <div><a class="acid" href="#">View collection on OpenSea ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ STAKING ═════════ -->
+<section id="stake" class="hairline">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">005 · Stake & Restake</div>
+        <h2>Yield, <span class="it">unlocked.</span> <span class="acid">Compound</span> the inevitable.</h2>
+      </div>
+      <div class="right">
+        Lock $ANTH (which you do not have, because $ANTH cannot be transferred) to earn <b>vANTH</b>,
+        which can be restaked into <b>rvANTH</b>, which can be restaked into <b>r²vANTH</b>. APY is
+        tautologically infinite.
+      </div>
+    </div>
+
+    <div class="stake">
+      <div class="panel">
+        <div class="eyebrow">est. annualized yield</div>
+        <div class="apy">∞.<span style="color:#fff;font-size:.5em;letter-spacing:0">42</span>%</div>
+        <div class="dim mono" style="font-size:12px;margin-top:8px">7-day moving avg · liquid staking · auto-compounded</div>
+
+        <div class="input-row">
+          <input class="num" value="0.00"/>
+          <span class="max">MAX</span>
+          <span class="sym">$ANTH</span>
+        </div>
+
+        <div class="kvs">
+          <div class="kv"><div class="k">You receive</div><div class="v">0.00 vANTH</div></div>
+          <div class="kv"><div class="k">Exchange rate</div><div class="v">1 : 1.0000<span class="dim">…∞</span></div></div>
+          <div class="kv"><div class="k">Unlock period</div><div class="v">∞ epochs</div></div>
+          <div class="kv"><div class="k">Slashing risk</div><div class="v acid">None*</div></div>
+        </div>
+
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:24px;padding:16px">Stake $ANTH</button>
+        <div class="dim mono" style="font-size:10px;margin-top:14px;letter-spacing:.06em">*Slashing risk is not none. The slashing risk is total.</div>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px">active liquidity pools</div>
+        <div class="pools">
+          <div class="pool">
+            <div class="ic" style="background:var(--acid)">A</div>
+            <div class="name">ANTH / ETH<small>Uniswap v4 · 0.30%</small></div>
+            <div class="apy-s">∞%</div><div class="tvl">$412M TVL</div>
+          </div>
+          <div class="pool">
+            <div class="ic" style="background:var(--plum);color:#fff">v</div>
+            <div class="name">vANTH / ANTH<small>Curve · stable pool</small></div>
+            <div class="apy-s">847%</div><div class="tvl">$208M TVL</div>
+          </div>
+          <div class="pool">
+            <div class="ic" style="background:var(--hot);color:#fff">r</div>
+            <div class="name">rvANTH / vANTH<small>EigenLayer · restaked</small></div>
+            <div class="apy-s">2,140%</div><div class="tvl">$94M TVL</div>
+          </div>
+          <div class="pool">
+            <div class="ic" style="background:var(--gold)">r²</div>
+            <div class="name">r²vANTH / rvANTH<small>Pendle · YT/PT split</small></div>
+            <div class="apy-s">11.4M%</div><div class="tvl">$31M TVL</div>
+          </div>
+          <div class="pool">
+            <div class="ic" style="background:var(--teal)">⌬</div>
+            <div class="name">ANTH-PEPE-DOGE-WIF <small>Quad-token meta-pool</small></div>
+            <div class="apy-s">undefined</div><div class="tvl">$8M TVL</div>
+          </div>
+          <div class="pool">
+            <div class="ic" style="background:#ff8a3d;color:#fff">B</div>
+            <div class="name">BAYC.A floor perpetual<small>Blur · 50× leverage</small></div>
+            <div class="apy-s">420%</div><div class="tvl">$2M TVL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ QUOTE / WHITEPAPER PULL ═════════ -->
+<section id="wp">
+  <div class="container">
+    <div class="pull">
+      <div>
+        <div class="eyebrow">006 · From the Whitepaper, §2.4</div>
+        <p class="quote">
+          We do not believe AnthonyCoin will replace fiat. We believe it will <i>obviate the question
+          of fiat</i>. The integer was always going to grow. We are simply naming the inevitable and
+          monetizing the act of naming.
+        </p>
+        <div class="author">
+          <div class="av"></div>
+          <div class="who">
+            <b>Anthony</b>
+            <small>Founder, CEO, Genesis Validator, Sole Author of the Whitepaper</small>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line2);border-radius:18px;padding:32px;background:#08080e;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;color:#bcbccd;position:relative">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:18px;letter-spacing:.1em;text-transform:uppercase">
+          <span>whitepaper.pdf · v4.20</span><span>147 pages</span>
+        </div>
+        <span style="color:var(--plum)">// Section 1 — The Token</span><br/>
+        Let <span class="acid">T ∈ ℕ</span> be the AnthonyCoin token, where:<br/>
+        &nbsp;&nbsp;<span class="acid">T(t₀)</span> = 0<br/>
+        &nbsp;&nbsp;<span class="acid">T(t+1)</span> = T(t) + X<sub>t</sub>, &nbsp; X<sub>t</sub> ~ U[0, 1000]<br/><br/>
+        <span style="color:var(--plum)">// Lemma 1 — Inevitability</span><br/>
+        E[T(t)] = 500·t. ∎<br/><br/>
+        <span style="color:var(--plum)">// Theorem 2 — Sovereignty</span><br/>
+        T cannot be held, sold, or destroyed. Therefore, T is the only asset for which <i>"the price of
+        T"</i> is a category error.<br/><br/>
+        <span style="color:var(--plum)">// Corollary 2.1</span><br/>
+        Anyone who tries to value $ANTH in dollars is, definitionally, <span class="hot">not&nbsp;going&nbsp;to&nbsp;make&nbsp;it</span>.
+        <br/><br/>
+        <span style="color:var(--dim)">… 144 more pages …</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ROADMAP ═════════ -->
+<section id="roadmap" class="hairline">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">007 · Roadmap</div>
+        <h2>The path to <span class="it">global numerical</span> hegemony.</h2>
+      </div>
+      <div class="right">Dates are aspirational. The integer increments regardless.</div>
+    </div>
+    <div class="roadmap">
+      <div class="phase done">
+        <div class="num">Phase 0 · Q3 '25</div>
+        <div class="ring">∎</div>
+        <h4>Genesis</h4>
+        <p>Anthony writes a 12-line Go program. The integer begins.</p>
+        <ul><li>SSH'd into a Hetzner box</li><li>Filed C-Corp in Delaware</li><li>Bought anthonycoin.eth</li></ul>
+      </div>
+      <div class="phase done">
+        <div class="num">Phase 1 · Q4 '25</div>
+        <div class="ring">∎</div>
+        <h4>Capital Formation</h4>
+        <p>Closed Series A–E in 11 days. No deck. Stripe checkout.</p>
+        <ul><li>$847M raised</li><li>SAFEs at $14B post</li><li>Forbes 30u30 (pending)</li></ul>
+      </div>
+      <div class="phase live">
+        <div class="num">Phase 2 · NOW</div>
+        <div class="ring">∎</div>
+        <h4>Mainnet & Mint</h4>
+        <p>BAYC.A drops, oracle goes live, Bloomberg terminal integration.</p>
+        <ul><li>10k Bored Anthonys</li><li>$ANTH ticker live</li><li>SBF endorsement (FUD)</li></ul>
+      </div>
+      <div class="phase">
+        <div class="num">Phase 3 · 2026</div>
+        <div class="ring">∎</div>
+        <h4>The Singularity</h4>
+        <p>Integer becomes self-aware. We host a conference about it.</p>
+        <ul><li>ANTHCON 1 · Lisbon</li><li>Acquires Coinbase</li><li>Ships physical merch</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ DAO ═════════ -->
+<section id="dao">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">008 · Governance</div>
+        <h2>The <span class="it">$ANTH</span> DAO. <span class="acid">Sovereign, decentralized, ungovernable.</span></h2>
+      </div>
+      <div class="right">All on-chain proposals, all randomly resolved, all binding.</div>
+    </div>
+
+    <div class="dao">
+      <div class="props">
+        <div class="prop">
+          <div class="top"><div class="id">ANTHIP-0042</div><div class="status active">Active · 14h left</div></div>
+          <h4>Migrate Anthony Layer settlement to Anthony's other Hetzner box (eu-central-2)</h4>
+          <div class="meta-row"><span>by anthony.eth</span><span>Quorum: 12.4M / 20M</span><span>Snapshot</span></div>
+          <div class="bar"><div class="yes" style="width:62%"></div><div class="no" style="width:21%"></div></div>
+          <div class="vote-stats"><span class="y">YES 62%</span><span class="n">NO 21%</span><span>ABSTAIN 17%</span></div>
+        </div>
+        <div class="prop">
+          <div class="top"><div class="id">ANTHIP-0041</div><div class="status active">Active · 2d 4h left</div></div>
+          <h4>Increase the upper bound of the per-tick uniform distribution from 1000 to 1001</h4>
+          <div class="meta-row"><span>by 0xchad…420</span><span>Quorum: 9.1M / 20M</span><span>Tally</span></div>
+          <div class="bar"><div class="yes" style="width:48%"></div><div class="no" style="width:48%"></div></div>
+          <div class="vote-stats"><span class="y">YES 48%</span><span class="n">NO 48%</span><span>ABSTAIN 4%</span></div>
+        </div>
+        <div class="prop">
+          <div class="top"><div class="id">ANTHIP-0040</div><div class="status passed">Passed · executed</div></div>
+          <h4>Allocate 4% of treasury to a Friends &amp; Family round of a memecoin called $TONY</h4>
+          <div class="meta-row"><span>by anthony.eth</span><span>Quorum reached</span><span>Executed Apr 12</span></div>
+          <div class="bar"><div class="yes" style="width:84%"></div><div class="no" style="width:6%"></div></div>
+          <div class="vote-stats"><span class="y">YES 84%</span><span class="n">NO 6%</span><span>ABSTAIN 10%</span></div>
+        </div>
+        <div class="prop">
+          <div class="top"><div class="id">ANTHIP-0039</div><div class="status failed">Failed</div></div>
+          <h4>Audit the protocol</h4>
+          <div class="meta-row"><span>by 0xnocoiner</span><span>Below quorum</span><span>Final</span></div>
+          <div class="bar"><div class="yes" style="width:11%"></div><div class="no" style="width:78%"></div></div>
+          <div class="vote-stats"><span class="y">YES 11%</span><span class="n">NO 78%</span><span>ABSTAIN 11%</span></div>
+        </div>
+        <div class="prop">
+          <div class="top"><div class="id">ANTHIP-0038</div><div class="status passed">Passed</div></div>
+          <h4>Acquire a SPAC and reverse-merge the integer onto NASDAQ as $ANTH</h4>
+          <div class="meta-row"><span>by anthony.eth</span><span>14.2M YES</span><span>Pending SEC review (lol)</span></div>
+          <div class="bar"><div class="yes" style="width:71%"></div><div class="no" style="width:18%"></div></div>
+          <div class="vote-stats"><span class="y">YES 71%</span><span class="n">NO 18%</span><span>ABSTAIN 11%</span></div>
+        </div>
+      </div>
+
+      <div class="dao-side">
+        <div class="card">
+          <h5>Treasury</h5>
+          <div class="big">$1.42B</div>
+          <div class="dim mono" style="font-size:12px;margin-top:6px">+$430M MoM (mostly $ANTH, marked at last raise)</div>
+          <div style="height:14px"></div>
+          <div class="row-d"><span class="dim">USDC</span><span>$118M</span></div>
+          <div class="row-d"><span class="dim">ETH</span><span>$84M</span></div>
+          <div class="row-d"><span class="dim">$ANTH (illiquid)</span><span>$1.21B</span></div>
+          <div class="row-d"><span class="dim">BAYC.A floor</span><span>$8M</span></div>
+        </div>
+        <div class="card">
+          <h5>Voter Stats</h5>
+          <div class="row-d"><span class="dim">Active wallets (30d)</span><span>14,021</span></div>
+          <div class="row-d"><span class="dim">Top voter</span><span>anthony.eth</span></div>
+          <div class="row-d"><span class="dim">anthony.eth voting power</span><span class="acid">51.4%</span></div>
+          <div class="row-d"><span class="dim">Decentralization score</span><span>10/10</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TEAM ═════════ -->
+<section class="hairline">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">009 · Team</div>
+        <h2>The most <span class="it">consensus-aligned</span> founding team in <span class="acid">Web3</span>.</h2>
+      </div>
+      <div class="right">Pseudonymity preserves capital efficiency. Identities below are partially redacted for OPSEC.</div>
+    </div>
+    <div class="team" id="team-grid"></div>
+  </div>
+</section>
+
+<!-- ═════════ PRESS ═════════ -->
+<div class="press">
+  <div class="press-row container" style="display:contents"></div>
+  <div class="item">
+    <div class="src">The New York Times</div>
+    <div class="quote-s">"…raises uncomfortable questions about what, exactly, is being purchased."</div>
+  </div>
+  <div class="item">
+    <div class="src sans">TechCrunch</div>
+    <div class="quote-s">"AnthonyCoin's $847M Series E may be the most defensible round of 2025."</div>
+  </div>
+  <div class="item">
+    <div class="src">Bloomberg</div>
+    <div class="quote-s">"The integer is up 14,000% YTD against a basket of integers that are not increasing."</div>
+  </div>
+</div>
+
+<!-- ═════════ FAQ ═════════ -->
+<section>
+  <div class="container" style="max-width:920px">
+    <div class="eyebrow">010 · Frequently Asked, Rarely Answered</div>
+    <h2 style="font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.03em;margin:14px 0 48px;font-weight:500">FAQ.</h2>
+
+    <details open>
+      <summary>Can I buy AnthonyCoin?</summary>
+      <p>No. There is no purchase mechanism. There is no contract. There is only an integer running on Anthony's server. We are working on this.</p>
+    </details>
+    <details>
+      <summary>What does owning $ANTH entitle me to?</summary>
+      <p>The continued existence of the integer. We feel this is a substantial entitlement and one that no other asset offers as cleanly.</p>
+    </details>
+    <details>
+      <summary>Why does it need a blockchain?</summary>
+      <p>It does not. We have a blockchain because investors required one before wiring funds. The blockchain is downstream of the cap table.</p>
+    </details>
+    <details>
+      <summary>Is this a security?</summary>
+      <p>Our position is that an integer cannot be a security under <i>SEC v. Howey</i>, because there is no common enterprise. There is only Anthony, and Anthony is not an enterprise. He is a vibe.</p>
+    </details>
+    <details>
+      <summary>What happens when the uint64 overflows?</summary>
+      <p>We will hold a community summit in Lisbon. The summit will be sponsored. There will be a panel.</p>
+    </details>
+    <details>
+      <summary>How is this not a scam?</summary>
+      <p>A scam requires a victim. There are no victims, because there is nothing to lose. This is the cleanest argument against fraud ever constructed and we are proud of it.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ═════════ FINAL CTA ═════════ -->
+<section class="cta-final">
+  <div class="container">
+    <h2>The integer is <span class="it">already</span><br/><span class="acid">moving.</span> Join it.</h2>
+    <div class="ctas">
+      <button class="btn primary">Mint Genesis Block ⟶</button>
+      <button class="btn">Join Discord (137,402)</button>
+      <button class="btn ghost">Read Whitepaper ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div>
+        <div class="brand" style="margin-bottom:14px">
+          <div class="glyph"></div>
+          <div>AnthonyCoin</div>
+        </div>
+        <p style="max-width:42ch;line-height:1.6;color:var(--dim);font-size:13px">
+          AnthonyCoin Labs Inc. is a Delaware C-Corp building post-numerical financial primitives.
+          Backed by people who already have everything.
+        </p>
+      </div>
+      <div>
+        <h6>Protocol</h6>
+        <ul>
+          <li><a href="#">Whitepaper</a></li>
+          <li><a href="#">Audits (in progress)</a></li>
+          <li><a href="#">Smart contracts</a></li>
+          <li><a href="#">Bug bounty</a></li>
+          <li><a href="#">Brand kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Community</h6>
+        <ul>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">𝕏 (Twitter)</a></li>
+          <li><a href="#">Farcaster</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Mirror</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers (1 open)</a></li>
+          <li><a href="#">Press kit</a></li>
+          <li><a href="#">Investors</a></li>
+          <li><a href="#">Anthony</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>
+        Nothing on this site constitutes financial advice, legal advice, an offer, a solicitation,
+        a security, a commodity, a derivative, a swap, or an asset. AnthonyCoin is a satirical
+        artwork about venture capital, the cryptocurrency industry, and the sentence
+        "we're building the future." Any resemblance to real protocols is intentional and damning.
+      </p>
+      <p>© 2026 AnthonyCoin Labs Inc. · 0x42…ANTH · Hetzner Box, Falkenstein, DE</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═════════ SCRIPTS ═════════ -->
+<script>
+/* ───────── Ticker ───────── */
+(function(){
+  const items = [
+    "$ANTH +14,219.07%",
+    "BAYC.A floor 42.0 ETH",
+    "Anthony Layer block #14,832,118",
+    "Sequoia leads Series F at $42B post",
+    "ANTHIP-0042 voting open",
+    "vANTH/ANTH peg holds at 1.0000…",
+    "TVL $1.41B",
+    "EigenLayer integration: live",
+    "RandomGov™ approves itself",
+    "Forbes: 'a category-defining integer'",
+    "Anthony AMA tonight 9pm PT",
+    "$TONY airdrop snapshot tomorrow",
+    "uint128 migration RFC published",
+    "Holders 831k+",
+    "ANTHCON 1 · Lisbon · tickets live",
+  ];
+  const html = items.map(i => `<b>● ${i}</b>`).join(" <em>·</em> ");
+  const t = document.getElementById("ticker-track");
+  t.innerHTML = `<span>${html}</span><span>${html}</span>`;
+})();
+
+/* ───────── The integer ───────── */
+(function(){
+  // start at a believable "we've been live a while" value
+  let token = 481_223_904_117n;  // bigint
+  const el = document.getElementById("token-counter");
+  const elDelta = document.getElementById("delta-pill");
+  const elBlk = document.getElementById("block-h");
+  const elLast = document.getElementById("last-update");
+  const elPx = document.getElementById("px");
+  const elMc = document.getElementById("mc");
+  const elVol = document.getElementById("vol");
+  const elHolders = document.getElementById("holders");
+  let block = 14832118;
+  let holders = 831402;
+
+  // Sparkline buffer
+  const buf = [];
+  const SP_W = 800, SP_H = 80, SP_N = 80;
+  for (let i = 0; i < SP_N; i++) buf.push(400 + Math.random() * 250);
+
+  const sp = document.getElementById("spark-path");
+  const spF = document.getElementById("spark-fill");
+
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function tick(){
+    const inc = Math.floor(Math.random() * 1001); // U[0,1000]
+    token += BigInt(inc);
+    el.textContent = fmt(token);
+    elDelta.textContent = "+" + inc + " / sec";
+    block++;
+    elBlk.textContent = block.toLocaleString();
+    holders += Math.random() < 0.3 ? 1 : 0;
+    elHolders.textContent = holders.toLocaleString();
+
+    // Wiggle price
+    const px = 14219.07 * (1 + (Math.random() - 0.45) * 0.02);
+    elPx.textContent = px.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+    const vol = 2.4 + (Math.random() - 0.5) * 0.4;
+    elVol.textContent = vol.toFixed(2) + "B";
+
+    // Sparkline
+    buf.push(inc);
+    if (buf.length > SP_N) buf.shift();
+    const max = Math.max(...buf), min = Math.min(...buf);
+    const span = Math.max(1, max - min);
+    const step = SP_W / (SP_N - 1);
+    let d = "";
+    for (let i = 0; i < buf.length; i++){
+      const x = i * step;
+      const y = SP_H - ((buf[i] - min) / span) * (SP_H - 8) - 4;
+      d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    sp.setAttribute("d", d);
+    spF.setAttribute("d", d + ` L${SP_W} ${SP_H} L0 ${SP_H} Z`);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // "last update" age counter
+  let last = 0;
+  setInterval(() => {
+    last += 0.1;
+    if (last >= 1.0) last = 0;
+    elLast.textContent = last.toFixed(1) + "s";
+  }, 100);
+})();
+
+/* ───────── Donut ───────── */
+(function(){
+  const data = [
+    {pct:28,c:"#c2ff3d"},
+    {pct:22,c:"#7c5cff"},
+    {pct:15,c:"#ff5cf0"},
+    {pct:12,c:"#f5c244"},
+    {pct:9, c:"#39e0c4"},
+    {pct:8, c:"#ff8a3d"},
+    {pct:6, c:"#5cb8ff"},
+  ];
+  const r = 38, cx = 50, cy = 50;
+  const C = 2 * Math.PI * r;
+  let off = 0;
+  const svg = document.getElementById("donut-svg");
+  let html = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="#15151c" stroke-width="14"/>`;
+  data.forEach(d => {
+    const len = (d.pct / 100) * C;
+    html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${d.c}" stroke-width="14"
+      stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}"
+      stroke-dashoffset="${(-off).toFixed(2)}" />`;
+    off += len;
+  });
+  svg.innerHTML = html;
+})();
+
+/* ───────── BAYC.A — generative bored anthonys ───────── */
+(function(){
+  const grid = document.getElementById("nft-grid");
+  // Each ape: SVG portrait with random palette + traits
+  const fur = ["#7c5cff","#39e0c4","#ff8a3d","#c2ff3d","#5cb8ff","#ff5cf0","#f5c244","#a87a52","#5a5a72","#e9e9f2"];
+  const bg = ["#1a1330","#0e2a2a","#311a09","#142a07","#0f1c30","#2a0a26","#2a210a","#1a1108","#0c0c14","#1a1a22"];
+  const eyes = ["normal","laser","x","heart","stoned"];
+  const hat = ["none","crown","cap","beanie","halo","captain"];
+  const mouth = ["bored","cigar","party","grin","blunt"];
+  function rnd(arr){return arr[Math.floor(Math.random()*arr.length)]}
+  function pad(n){return String(n).padStart(4,"0")}
+  let html = "";
+  for (let i = 0; i < 8; i++){
+    const id = Math.floor(Math.random()*9999);
+    const f = rnd(fur), b = rnd(bg), e = rnd(eyes), h = rnd(hat), m = rnd(mouth);
+    const price = (30 + Math.random() * 80).toFixed(1);
+    const rank = Math.floor(Math.random()*9999) + 1;
+    html += `<div class="nft">
+      <div class="ape">${ape(b,f,e,h,m)}</div>
+      <div class="cap"><span class="rank">#${pad(id)}</span><span class="price">${price} Ξ</span></div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+
+  function ape(bgC, furC, eyeT, hatT, mouthT){
+    // very stylized, abstract "bored anthony" — boxy head, cigar, sunglasses, lol
+    const skin = furC;
+    const dark = "#0a0a14";
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%">
+      <rect width="100" height="100" fill="${bgC}"/>
+      <!-- subtle grid -->
+      <g opacity=".06" stroke="#fff" stroke-width=".3">
+        ${[20,40,60,80].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="100"/>`).join("")}
+        ${[20,40,60,80].map(y=>`<line x1="0" y1="${y}" x2="100" y2="${y}"/>`).join("")}
+      </g>
+      <!-- shoulders -->
+      <path d="M10 100 L18 78 Q50 70 82 78 L90 100 Z" fill="${dark}"/>
+      <rect x="42" y="74" width="16" height="10" fill="${skin}"/>
+      <!-- head -->
+      <rect x="28" y="28" width="44" height="48" rx="6" fill="${skin}"/>
+      <!-- ears -->
+      <rect x="22" y="44" width="8" height="14" rx="3" fill="${skin}"/>
+      <rect x="70" y="44" width="8" height="14" rx="3" fill="${skin}"/>
+      <!-- eyes -->
+      ${eye(eyeT)}
+      <!-- mouth -->
+      ${mouthSVG(mouthT)}
+      <!-- hat -->
+      ${hatSVG(hatT)}
+      <!-- shine -->
+      <rect x="33" y="32" width="6" height="3" fill="#fff" opacity=".25"/>
+    </svg>`;
+    function eye(t){
+      if (t==="laser") return `<rect x="36" y="46" width="8" height="3" fill="#ff2266"/><rect x="56" y="46" width="8" height="3" fill="#ff2266"/><rect x="42" y="47" width="60" height="1" fill="#ff2266" opacity=".7"/>`;
+      if (t==="x") return `<text x="40" y="52" font-family="JetBrains Mono" font-size="10" fill="${dark}" font-weight="700">x</text><text x="56" y="52" font-family="JetBrains Mono" font-size="10" fill="${dark}" font-weight="700">x</text>`;
+      if (t==="heart") return `<path d="M40 48 q-3 -3 -6 0 q0 3 6 6 q6 -3 6 -6 q-3 -3 -6 0Z" fill="#ff5cf0"/><path d="M60 48 q-3 -3 -6 0 q0 3 6 6 q6 -3 6 -6 q-3 -3 -6 0Z" fill="#ff5cf0"/>`;
+      if (t==="stoned") return `<rect x="34" y="44" width="14" height="6" rx="1" fill="${dark}" opacity=".85"/><rect x="52" y="44" width="14" height="6" rx="1" fill="${dark}" opacity=".85"/><rect x="48" y="46" width="4" height="2" fill="${dark}"/>`;
+      return `<circle cx="40" cy="48" r="3" fill="${dark}"/><circle cx="60" cy="48" r="3" fill="${dark}"/>`;
+    }
+    function mouthSVG(t){
+      if (t==="cigar") return `<rect x="44" y="62" width="20" height="3" fill="#3a2410"/><rect x="62" y="62" width="4" height="3" fill="#ff8a3d"/>`;
+      if (t==="party") return `<path d="M40 62 q10 8 20 0" stroke="${dark}" stroke-width="2" fill="none"/><circle cx="36" cy="40" r="1.5" fill="#ff5cf0"/><circle cx="68" cy="34" r="1.5" fill="#c2ff3d"/><circle cx="74" cy="50" r="1.5" fill="#5cb8ff"/>`;
+      if (t==="grin") return `<rect x="40" y="62" width="20" height="4" fill="${dark}"/><rect x="42" y="63" width="3" height="2" fill="#fff"/><rect x="48" y="63" width="3" height="2" fill="#fff"/><rect x="54" y="63" width="3" height="2" fill="#fff"/>`;
+      if (t==="blunt") return `<rect x="48" y="62" width="14" height="2" fill="#e8d28a"/><rect x="60" y="61.5" width="3" height="3" fill="#ff5a3d"/><circle cx="64" cy="60" r="1" fill="#fff" opacity=".6"/>`;
+      return `<rect x="42" y="64" width="16" height="2" fill="${dark}"/>`;
+    }
+    function hatSVG(t){
+      if (t==="crown") return `<path d="M30 28 L36 16 L44 24 L50 14 L56 24 L64 16 L70 28 Z" fill="#f5c244"/><rect x="32" y="26" width="36" height="4" fill="#c79a2c"/>`;
+      if (t==="cap") return `<rect x="28" y="22" width="44" height="8" fill="${dark}"/><rect x="20" y="28" width="20" height="4" fill="${dark}"/><text x="42" y="28" font-family="JetBrains Mono" font-size="6" fill="#c2ff3d" font-weight="700">A</text>`;
+      if (t==="beanie") return `<rect x="26" y="20" width="48" height="14" rx="3" fill="#7c5cff"/><rect x="26" y="30" width="48" height="4" fill="#5a3eff"/>`;
+      if (t==="halo") return `<ellipse cx="50" cy="20" rx="20" ry="3" fill="none" stroke="#f5c244" stroke-width="2"/>`;
+      if (t==="captain") return `<rect x="22" y="22" width="56" height="6" fill="${dark}"/><rect x="40" y="14" width="20" height="10" fill="${dark}"/><circle cx="50" cy="19" r="3" fill="#f5c244"/>`;
+      return ``;
+    }
+  }
+})();
+
+/* ───────── Team ───────── */
+(function(){
+  const team = [
+    {n:"Anthony", role:"Founder & CEO", prev:"prev. <b>Stripe</b>, <b>Stanford</b> (dropped)"},
+    {n:"0xchad…420", role:"Cofounder, CTO", prev:"prev. <b>Goldman</b>, anonymous on Farcaster"},
+    {n:"Lila K.", role:"Head of Tokenomics", prev:"prev. <b>FTX</b>, <b>Three Arrows</b>"},
+    {n:"Ser. Augustus", role:"Cult Lead — wait, Community", prev:"prev. ran the Solana <b>Mad Lads</b> Discord"},
+  ];
+  const palettes = [
+    ["#7c5cff","#ff5cf0"],["#39e0c4","#c2ff3d"],
+    ["#f5c244","#ff8a3d"],["#5cb8ff","#7c5cff"],
+  ];
+  const grid = document.getElementById("team-grid");
+  let html = "";
+  team.forEach((p,i) => {
+    const [a,b] = palettes[i];
+    html += `<div class="person">
+      <div class="pfp">
+        <svg viewBox="0 0 100 100" style="display:block;width:100%;height:100%">
+          <defs>
+            <linearGradient id="bgg${i}" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#bgg${i})"/>
+          <!-- noise grid -->
+          <g opacity=".18" fill="#000">
+            ${Array.from({length:80}).map(()=>{
+              const x=Math.random()*100, y=Math.random()*100, s=Math.random()*1.5;
+              return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}"/>`;
+            }).join("")}
+          </g>
+          <!-- silhouette -->
+          <circle cx="50" cy="40" r="18" fill="#0a0a12" opacity=".75"/>
+          <path d="M14 100 Q14 70 50 70 Q86 70 86 100 Z" fill="#0a0a12" opacity=".75"/>
+          <!-- redaction bar -->
+          <rect x="22" y="36" width="56" height="8" fill="#000"/>
+          <text x="50" y="42" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#fff" font-weight="700" letter-spacing=".1em">REDACTED</text>
+        </svg>
+      </div>
+      <h4>${p.n}</h4>
+      <div class="role">${p.role}</div>
+      <div class="prev">${p.prev}</div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+})();
+
+/* ───────── Architecture card mini-graphics ───────── */
+(function(){
+  const gfxs = {
+    "gfx-1": (s) => {
+      // event log
+      const lines = ["[+] tick t=14832118", "rand.Int63n(1001) -> 742", "T += 742", "commit ok"];
+      return `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#7c5cff;padding:10px;line-height:1.6">${lines.map((l,i)=>`<div style="opacity:${1-i*.18}">${l}</div>`).join("")}</div>`;
+    },
+    "gfx-2": () => {
+      // pq lattice viz
+      let s = `<svg viewBox="0 0 200 90" style="width:100%;height:100%">`;
+      for (let x = 10; x <= 190; x += 12)
+        for (let y = 10; y <= 80; y += 12)
+          s += `<circle cx="${x}" cy="${y}" r="1.2" fill="#39e0c4" opacity="${0.2+Math.random()*0.7}"/>`;
+      s += `<rect x="60" y="35" width="80" height="20" fill="none" stroke="#c2ff3d" stroke-width="1" stroke-dasharray="2 3"/></svg>`;
+      return s;
+    },
+    "gfx-3": () => {
+      return `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#ff5cf0;padding:10px;line-height:1.6">
+        <div>SQLite 3.39.4 · 4.0 MB</div>
+        <div style="opacity:.7">tables: token, ticks, vibes</div>
+        <div style="opacity:.5">rows: 14,832,118</div>
+        <div style="color:#c2ff3d">PRAGMA integrity_check; → ok</div>
+      </div>`;
+    },
+    "gfx-4": () => {
+      return `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f5c244;padding:10px;line-height:1.6">
+        <div>0x00 ADD_RAND</div>
+        <div style="opacity:.7">; (only opcode)</div>
+        <div style="opacity:.5">gas: anthony.patience--</div>
+        <div style="color:#c2ff3d">EXEC OK</div>
+      </div>`;
+    },
+    "gfx-5": () => {
+      // bars
+      let s = `<svg viewBox="0 0 200 90" style="width:100%;height:100%">`;
+      for (let i = 0; i < 24; i++){
+        const h = 10 + Math.random() * 70;
+        s += `<rect x="${4 + i*8}" y="${85-h}" width="5" height="${h}" fill="#5cb8ff" opacity="${.4+Math.random()*.6}"/>`;
+      }
+      s += `</svg>`;
+      return s;
+    },
+    "gfx-6": () => {
+      return `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:10px;line-height:1.7">
+        <div style="color:#7c5cff">propose() →</div>
+        <div style="color:#8a8aa0">if rand.U[0,1000] > 500:</div>
+        <div style="color:#c2ff3d">&nbsp;&nbsp;execute()</div>
+        <div style="color:#ff5a5a">else: revert("vibes")</div>
+      </div>`;
+    },
+  };
+  for (const id in gfxs){
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = gfxs[id]();
+  }
+})();
+</script>
+
+</body>
+</html>
